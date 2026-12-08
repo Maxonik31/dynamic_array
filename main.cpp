@@ -146,6 +146,82 @@ int main() {
         std::cout << "Сработало исключение: " << e.what() << "\n";
     }
 
+    // ~~~Операторы
+    std::cout << "\n";
+    std::cout << "ОПЕРАТОР ОБРАЩЕНИЯ ПО ИНДЕКСУ []" << "\n";
+    std::cout << "введите значение для arr1[0] (от -100 до 100): " << "\n";
+    std::cin >> value;
+    arr1[0] = value;
+    std::cout << "arr1[0] = " << arr1[0] << "\n";
+    std::cout << "весь массив: " << "\n";
+    std::cout << arr1 << "\n";
+
+    std::cout << "\n";
+    std::cout << "7. Тест std::out_of_range при обращении по индексу []:\n";
+    try {
+        arr1[1000] = 5;
+        std::cout << "Исключение не сработало!\n";
+    }
+    catch (const std::out_of_range& e) {
+        std::cout << "Сработало исключение: " << e.what() << "\n";
+    }
+
+    std::cout << "\n";
+    std::cout << "8. Тест при записи через [] (значение вне -100..100):\n";
+    try {
+        arr1[0] = 150;
+        std::cout << "Исключение не сработало!\n";
+    }
+    catch (const std::invalid_argument& e) {
+        std::cout << "Сработало исключение: " << e.what() << "\n";
+    }
+
+    std::cout << "\n";
+    std::cout << "ОПЕРАТОРЫ СРАВНЕНИЯ == И !=" << "\n";
+    DynamicArray<int> arr4 = arr1;
+    std::cout << "arr1 == arr4: " << (arr1 == arr4) << "\n";
+    std::cout << "arr1 != arr4: " << (arr1 != arr4) << "\n";
+    std::cout << "arr1 == arr2: " << (arr1 == arr2) << "\n";
+    std::cout << "arr1 != arr2: " << (arr1 != arr2) << "\n";
+
+    std::cout << "\n";
+    std::cout << "ОПЕРАТОРЫ += И -=" << "\n";
+    DynamicArray<int> arr5 = arr1;
+    arr5 += arr2;
+    std::cout << "arr1 после arr1 += arr2: " << "\n";
+    std::cout << arr5 << "\n";
+    arr5 -= arr2;
+    std::cout << "arr1 после arr1 -= arr2 (должен стать как и был): " << "\n";
+    std::cout << arr5 << "\n";
+
+    std::cout << "\n";
+    std::cout << "СОСТАВНЫЕ ОПЕРАТОРЫ += И -= ДЛЯ ЧИСЛА" << "\n";
+    DynamicArray<int> arr6(3);
+    arr6[0] = 10;
+    arr6[1] = 20;
+    arr6[2] = 30;
+    std::cout << "массив до операций: " << "\n";
+    std::cout << arr6 << "\n";
+    arr6 += 5;
+    std::cout << "массив после arr6 += 5: " << "\n";
+    std::cout << arr6 << "\n";
+    arr6 -= 5;
+    std::cout << "массив после arr6 -= 5 (должен стать как и был): " << "\n";
+    std::cout << arr6 << "\n";
+
+    std::cout << "\n";
+    std::cout << "9. Тест std::invalid_argument при += числа, если элемент выйдет за -100..100:\n";
+    try {
+        DynamicArray<int> arr7(1);
+        arr7[0] = 100;
+        arr7 += 5;
+        std::cout << "Исключение не сработало!\n";
+    }
+    catch (const std::invalid_argument& e) {
+        std::cout << "Сработало исключение: " << e.what() << "\n";
+    }
+
+
     std::cin.ignore();
     std::cin.get();
 
