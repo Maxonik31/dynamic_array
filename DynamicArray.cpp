@@ -23,6 +23,42 @@ DynamicArray<T>::DynamicArray(const DynamicArray& arr1) { //arr1 берет об
 }
 
 template <typename T>
+DynamicArray<T>::DynamicArray(DynamicArray&& arr1) {
+    arr = arr1.arr;
+    size = arr1.size;
+    arr1.arr = nullptr;
+    arr1.size = 0;
+}
+
+template <typename T>
+DynamicArray<T>& DynamicArray<T>::operator=(const DynamicArray& arr1) {
+    if (this == &arr1) {
+        return *this;
+    }
+    T* newArr = new T[arr1.size];
+    for (size_t i = 0; i < arr1.size; ++i) {
+        newArr[i] = arr1.arr[i];
+    }
+    delete[] arr;
+    arr = newArr;
+    size = arr1.size;
+    return *this;
+}
+
+template <typename T>
+DynamicArray<T>& DynamicArray<T>::operator=(DynamicArray&& arr1) {
+    if (this == &arr1) {
+        return *this;
+    }
+    delete[] arr;
+    arr = arr1.arr;
+    size = arr1.size;
+    arr1.arr = nullptr;
+    arr1.size = 0;
+    return *this;
+}
+
+template <typename T>
 void DynamicArray<T>::print() const {
     for (size_t i = 0; i < size; ++i) {
         std::cout << arr[i] << "; ";

@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 template <typename T>
 DynamicArray<T> vvodDynamicArray() {
@@ -16,6 +17,13 @@ DynamicArray<T> vvodDynamicArray() {
         arr.setter(i, value);
     }
     return arr;
+}
+
+void pechatPoZnacheniyu(DynamicArray<int> arr) {
+    std::cout << "адрес первого элемента внутри функции: " << arr.begin() << "\n";
+    std::cout << "элементы массива: " << "\n";
+    std::cout << arr << "\n";
+    std::cout << "размер массива внутри функции: " << arr.getSize() << "\n";
 }
 
 int main() {
@@ -221,6 +229,72 @@ int main() {
         std::cout << "Сработало исключение: " << e.what() << "\n";
     }
 
+
+    // ~~~Правило пяти
+    std::cout << "\n";
+    std::cout << "ПРАВИЛО ПЯТИ" << "\n";
+
+    std::cout << "\n";
+    std::cout << "ОПЕРАТОР ПРИСВАИВАНИЯ КОПИРОВАНИЕМ" << "\n";
+    DynamicArray<int> arr8(1);
+    arr8 = arr2;
+    std::cout << "arr8 после arr8 = arr2: " << "\n";
+    std::cout << arr8 << "\n";
+
+    std::cout << "\n";
+    std::cout << "САМОПРИСВАИВАНИЕ" << "\n";
+    arr8 = arr8;
+    std::cout << "arr8 после arr8 = arr8: " << "\n";
+    std::cout << arr8 << "\n";
+
+    std::cout << "\n";
+    std::cout << "ЦЕПОЧЕЧНОЕ ПРИСВАИВАНИЕ" << "\n";
+    DynamicArray<int> arr9(1);
+    DynamicArray<int> arr10(1);
+    arr9 = arr10 = arr1;
+    std::cout << "arr9 после arr9 = arr10 = arr1: " << "\n";
+    std::cout << arr9 << "\n";
+    std::cout << "arr10 после arr9 = arr10 = arr1: " << "\n";
+    std::cout << arr10 << "\n";
+
+    std::cout << "\n";
+    std::cout << "КОНСТРУКТОР ПЕРЕМЕЩЕНИЯ (move)" << "\n";
+    DynamicArray<int> arr11 = arr1;
+    std::cout << "адрес первого элемента arr11 до move: " << arr11.begin() << "\n";
+    DynamicArray<int> arr12 = std::move(arr11);
+    std::cout << "адрес первого элемента arr12 после move: " << arr12.begin() << "\n";
+    std::cout << "arr12 после move: " << "\n";
+    std::cout << arr12 << "\n";
+    std::cout << "размер arr11 после move (источник обнулён): " << arr11.getSize() << "\n";
+    std::cout << "размер arr12 после move: " << arr12.getSize() << "\n";
+
+    std::cout << "\n";
+    std::cout << "ОПЕРАТОР ПРИСВАИВАНИЯ С ПЕРЕМЕЩЕНИЕМ" << "\n";
+    DynamicArray<int> arr13 = arr1;
+    DynamicArray<int> arr14(1);
+    arr14 = std::move(arr13);
+    std::cout << "адрес первого элемента arr14 после move: " << arr14.begin() << "\n";
+    std::cout << "arr14 после move: " << "\n";
+    std::cout << arr14 << "\n";
+    std::cout << "размер arr13 после move (источник обнулён): " << arr13.getSize() << "\n";
+    DynamicArray<int>& sameArr = arr14;
+    arr14 = std::move(sameArr);
+    std::cout << "размер arr14 после самоперемещения (arr14 = std::move(sameArr)): " << arr14.getSize() << "\n";
+    std::cout << arr14 << "\n";
+
+    std::cout << "\n";
+    std::cout << "ПЕРЕДАЧА МАССИВА В ФУНКЦИЮ ПО ЗНАЧЕНИЮ" << "\n";
+    DynamicArray<int> arr15 = arr1;
+    std::cout << "адрес первого элемента arr15: " << arr15.begin() << "\n";
+    std::cout << "ДО move (передача по значению — копирование): " << "\n";
+    pechatPoZnacheniyu(arr15);
+    std::cout << "размер arr15 после вызова (массив остался прежним): " << arr15.getSize() << "\n";
+    std::cout << "\n";
+    std::cout << "ПОСЛЕ move (передача по значению — перенос указателя): " << "\n";
+    pechatPoZnacheniyu(std::move(arr15));
+    std::cout << "размер arr15 после вызова (источник обнулён): " << arr15.getSize() << "\n";
+    std::cout << "arr15 после move: " << "\n";
+    std::cout << arr15 << "\n";
 
     std::cin.ignore();
     std::cin.get();

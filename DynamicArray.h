@@ -24,6 +24,10 @@ public:
     ~DynamicArray();
 
     DynamicArray(const DynamicArray& arr);
+    DynamicArray(DynamicArray&& arr);
+
+    DynamicArray& operator=(const DynamicArray& arr);
+    DynamicArray& operator=(DynamicArray&& arr);
 
     void print() const;
     size_t getSize() const;
